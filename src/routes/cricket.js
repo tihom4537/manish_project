@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const sportmonks = require('../services/sportmonks');
+const scoreService = require('../services/scoreService');
 const { fixtureLimiter } = require('../middleware/rateLimitMiddleware');
 
 /**
@@ -14,7 +14,7 @@ router.get('/livescores', async (req, res) => {
       ? req.query.include.split(',').map(s => s.trim())
       : ['scores', 'participants'];
 
-    const { data, fromCache } = await sportmonks.getCricketLiveScores(includes);
+    const { data, fromCache } = await scoreService.getCricketLiveScores(includes);
 
     res.json({
       success: true,
@@ -47,7 +47,7 @@ router.get('/fixtures/:id', fixtureLimiter, async (req, res) => {
       ? req.query.include.split(',').map(s => s.trim())
       : ['scores', 'participants', 'innings', 'scorecard'];
 
-    const { data, fromCache } = await sportmonks.getCricketFixture(Number(id), includes);
+    const { data, fromCache } = await scoreService.getCricketFixture(Number(id), includes);
 
     res.json({
       success: true,
