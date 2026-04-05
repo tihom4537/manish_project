@@ -1,0 +1,3 @@
+/* App.css — minimal global overrides (detail styles live in LiveScoreCard.css) */
+body { margin: 0; }
+* { box-sizing: border-box; }

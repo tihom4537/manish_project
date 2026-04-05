@@ -1,0 +1,20 @@
+/* animations.css — shared keyframe definitions */
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.05); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-pulse     { animation: pulse 2s infinite; }
+.animate-fade-in   { animation: fadeIn 0.4s ease; }
+.animate-slide-up  { animation: slideUp 0.4s ease; }
